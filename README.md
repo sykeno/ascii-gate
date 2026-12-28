@@ -1,4 +1,4 @@
-# ASCII Gate
+# ASCII Gate (AI SLOP)
 
 Izometryczne RPG dark fantasy narysowane znakami ASCII. Działa w przeglądarce, bez instalowania.
 
