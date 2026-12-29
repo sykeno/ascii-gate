@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl"><head><meta charset="utf-8">
-<title>ASCII Gate</title><link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="ASCII Gate: izometryczne RPG dark fantasy narysowane znakami ASCII. Drużyna najemników z karczm, zadania, reputacja, handel w miastach i dźwięki otoczenia. Menu główne, zapisy, trzy poziomy trudności i proceduralna kraina z mapą podróży, wsiami, ruinami, jaskiniami i losowymi spotkaniami. Postać z 7 ras i 11 klas według SRD 3.5, walka z aktywną pauzą albo w turach, czary, wspinaczka po skrzyniach, ekwipunek, minimapa, karta postaci i księga z bestiariuszem, przedmiotami, zaklęciami i atutami.">
+<title>Shadow of the Mad Warlock</title><link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="Shadow of the Mad Warlock: izometryczne RPG dark fantasy narysowane znakami ASCII. Drużyna najemników z karczm, zadania, reputacja, handel w miastach i dźwięki otoczenia. Menu główne, zapisy, trzy poziomy trudności i proceduralna kraina z mapą podróży, wsiami, ruinami, jaskiniami i losowymi spotkaniami. Postać z 7 ras i 3 archetypów z drzewkiem rozwoju, walka z aktywną pauzą albo w turach, czary, wspinaczka po skrzyniach, ekwipunek, minimapa, karta postaci i księga z bestiariuszem, przedmiotami, zaklęciami i atutami.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark;--wine:#1c181a;--deep:#0c0a0b;--paper:#ddd3c4;--soft:#a3978a;--brass:#6b5747;--sel:#d0604e}
@@ -237,6 +237,8 @@ body:has(#hd:not([hidden])) #dol,body:has(#hd:not([hidden])) #pasek{visibility:h
 .st4 th small{display:block;color:var(--soft);font-size:12.5px;font-weight:400;line-height:1.25}.st4 th small.ile,.st4l small{color:#c9a86f}.st4 td{vertical-align:top}.st4 .kl th{color:#e8c48a}.st4l{list-style:none;padding:0;margin:0 0 8px}.st4l li{margin:0 0 5px}.st4l small{display:block}
 @media(min-width:761px) and (max-width:1260px){#cbar#cbar{bottom:172px}}
 #bkb.rozw{max-width:none}#bkb.rozw>*{max-width:1150px!important}#bkb.rozw ul{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px 28px}#bkb.rozw li b,#bkb.rozw li small{display:block}#bkb.rozw li small{color:var(--soft);font-size:13px;line-height:1.4}
+#mg#mg pre b{display:block;width:61ch;margin:.7em 0 .8em;text-align:center;font-size:1em;font-weight:700;line-height:1}#mg#mg pre b::first-line{font-size:2.1em;letter-spacing:.42em}
+@media(max-width:760px){#mg#mg pre{font-size:clamp(5px,2.1vw,11px)!important}}
 </style>
 <div id="mgw" aria-hidden="true"><canvas id="mgt"></canvas></div>
 <script>
@@ -347,7 +349,7 @@ document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start
  ust('p-zyc',pas([232,92,74],[122,30,30],'##%#@#'));ust('p-soj',pas([128,196,140],[44,84,60],'##%#@#'));ust('p-zlo',pas([240,190,110],[140,96,44],'==+=='));ust('p-pus',pas([84,58,56],[24,16,18],'..:.-'));ust('p-prz',pas([52,42,52],[30,22,30],'::.:'))}
 </script>
 <script>
-// Filtr ASCII Gate: zamienia dowolny obraz na znaki, tą samą metodą co gra:
+// Filtr ASCII: zamienia dowolny obraz na znaki, tą samą metodą co gra:
 // każde 3×4 próbki to jeden znak, dobrany kształtem na krawędziach i gęstością na gładkich polach.
 // Użycie: const c = filtrAscii(obrazAlboCanvas, {kol:72, cw:6}); document.body.append(c)
 (function(root){
@@ -394,21 +396,19 @@ root.filtrAscii=filtrAscii})(typeof window!=='undefined'?window:globalThis);
 <main id="view"><canvas id="cv" tabindex="0" aria-label="Świat gry. Strzałki lub WASD poruszają bohaterem, N to mapa krainy, P karta postaci, J dziennik, cyfry od 1 do 0 używają miejsc na pasku, Shift z cyfrą od 1 do 5 wybiera osobę z drużyny, Shift i 0 całą drużynę, G każe iść za bohaterem, E podnosi i stawia przedmioty, F to wspinanie, C to skradanie się, Shift to bieg, lewy Alt podświetla wszystko, z czym można coś zrobić, spacja to aktywna pauza, M przełącza tryb turowy."></canvas><div id="ety" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div><div id="dmk" aria-hidden="true"></div><div id="tip" hidden></div><section id="hero" aria-label="Stan bohatera"><div class="bar"><u id="hpg"></u><b id="hpz"></b><i id="hpn"></i><span id="hpt"></span></div><b id="kp"></b><button id="awb" class="aw" hidden>Awans</button><div id="efl"></div><button id="mode" title="Kliknij albo naciśnij M, żeby zmienić tryb walki">Tryb: aktywna pauza</button><button id="pause" aria-pressed="false" title="Spacja">Pauza</button></section><div id="kolej" hidden aria-label="Kolejność tur"></div><div id="stop" hidden>Pauza. Wydaj rozkaz i wznów spacją.</div><section id="cbar" hidden aria-label="Walka"><div id="cst"></div><div id="cdw"><i id="cdb"></i></div><div class="row"><button id="fdef" title="Atak −4, KP +2 do następnej rundy">Walka defensywna</button><button id="fpa" title="Atak −1, obrażenia +1, oburącz +2">Potężny atak</button><button id="fgrad" title="Dodatkowy atak w pełnej rundzie, wszystkie z karą −2">Grad ciosów</button><button id="fchg" title="Bieg po prostej i cios: atak +2, KP −2 przez rundę">Szarża</button><button id="ftot" title="Zamiast ataku: KP +4 przez rundę">Pełna obrona</button><button id="fnext" hidden>Zakończ turę<span class="k"> (spacja)</span></button><button id="fend">Przerwij walkę</button></div></section><aside id="bag" hidden aria-label="Ekwipunek"><section id="lal" class="gump"><header id="grip"><h2>Ekwipunek</h2><button id="bagx" aria-label="Zamknij ekwipunek">×</button></header><div id="worn"><div class="eqc" id="eqL"></div><div id="doll"><canvas></canvas></div><div class="eqc" id="eqR"></div></div><div id="stats"></div></section><section id="poj" class="gump" aria-label="Pojemnik" hidden><header id="pjg"><h2 id="pjh"></h2><button id="pjx" aria-label="Zamknij pojemnik">×</button></header><div id="pjw"><canvas id="pjk" aria-hidden="true"></canvas><div id="pjs"></div></div><p id="pjt"></p><div id="pjb"></div></section><section id="plec" class="gump" aria-label="Plecak"><div id="cntw"><span id="cnt"></span><button id="ulo" title="Układa rzeczy w plecaku rodzajami, jedna obok drugiej">Ułóż</button></div><canvas id="plk" aria-hidden="true"></canvas><div id="slots"><div id="cien" hidden></div></div><div id="info" aria-live="polite" hidden></div></section><div id="dym" hidden></div></aside><section id="cz" hidden aria-label="Czary i zdolności"></section><canvas id="fly" hidden></canvas><div id="flyt" hidden></div><section id="druz" aria-label="Drużyna" hidden></section><div id="mimi" hidden><canvas id="mimic" title="Mapa okolicy"></canvas><div><span id="mimin"></span><span id="mimit"></span></div><button id="mimis">Mapa krainy</button></div><nav id="pasek" aria-label="Pasek szybkiego użycia" hidden></nav><button id="sled" title="Śledzone zadanie. Kliknij, żeby otworzyć dziennik." hidden></button><div id="zac"></div><div id="load">Rysuję świat znak po znaku…</div></main>
 <section id="bk" class="okno" role="dialog" aria-modal="true" aria-label="Księga" hidden><header><h2 tabindex="-1">Księga</h2><nav id="bkt"></nav><button id="bkx">Zamknij</button></header><div id="bkb"></div></section>
 <section id="mk" class="okno" role="dialog" aria-modal="true" aria-labelledby="mkt" hidden><header><h2 id="mkt" tabindex="-1">Nowa postać</h2><button id="mkx">Zamknij</button></header><nav id="mkk" aria-label="Kroki"></nav><div id="mkg"><div id="mks"></div><aside id="mkb" aria-label="Podgląd postaci"></aside></div><footer><button id="mkp">Wstecz</button><button id="mkn">Dalej</button></footer></section>
-<section id="mg" class="okno prz" role="dialog" aria-modal="true" aria-label="Menu główne" hidden><div id="mgp"><h2 tabindex="-1"><pre aria-hidden="true">  &@##      ##@&#@     #%#&%#    ####   ##%#
- ##  #%    ##    #%   #@    ##    #%     #%
-&#    ##   %#         ##          ##     @#
-####&#%#    %#####    ##          ##     ##
-%#    ##         @#   @#          @&     #%
-##    %@   #%    ##   #&    #@    ##     ##
-##    %%    &@##%#     #%@@##    ####   ####
-
- ####&#      %##@     ##&#####   #%&#%##&
-@#    ##    ##  ##       ##      ##
-&&         %#    #&      ##      #%
-##  ####   ##&&#&##      @#      &#@&##
-##    %%   ##    ##      ##      ##
-@&    &#   #@    #@      #&      &#
- %&##@#    &#    ##      ##      ####@##&</pre><span>ASCII Gate</span></h2><nav id="mgl" class="mlist" aria-label="Menu główne"></nav></div></section>
+<section id="mg" class="okno prz" role="dialog" aria-modal="true" aria-label="Menu główne" hidden><div id="mgp"><h2 tabindex="-1"><pre aria-hidden="true">   #@%@@    ##   %@     %##     @%#&amp;%      @####    ##   %@
+  &amp;&amp;   #%   ##   &amp;&amp;    %&amp; #%    #@  %#    ##   ##   %#   @#
+  ##        %@   #%   #&amp;   ##   #&amp;   ##   &amp;#   #%   @#   &amp;#
+   #@#%#    ##%@###   @####@&amp;   ##   ##   ##   &amp;#   ## % &amp;#
+       @&amp;   ##   ##   ##   #@   ##   #&amp;   ##   ##   @##&amp;%##
+  %#   &amp;@   ##   &amp;#   ##   ##   ##  @@    %#   ##   ##@ %&amp;%
+   #####    ##   @%   #@   ##   ####%      &amp;##%#    #%   ##<b>OF THE MAD</b>%#   @%    #@#    #&amp;###@   %#        &amp;##&amp;&amp;    %#&amp;##   %#   ##
+##   #%   ## &amp;&amp;   ##   #@  %#       #%   #&amp;  ##   ##  %&amp;  @%
+%#   ##  #&amp;   ##  ##   ##  ##       ##   #%  %#       ## ##
+#&amp; &amp; &amp;%  %#%####  &amp;###%&amp;   ##       #&amp;   ##  ##       ##%#
+&amp;#&amp;&amp;&amp;#@  ##   #&amp;  ## @@    #@       #@   #%  #%       &amp;# #%
+#%# ##&amp;  ##   #&amp;  ##  &amp;&amp;   %#       ##   @%  #%   @%  ##  %#
+##   #&amp;  ##   @%  &amp;#   ##  ###&amp;%#%   #@#&amp;#    ####&amp;   ##   &amp;#</pre><span>Shadow of the Mad Warlock</span></h2><nav id="mgl" class="mlist" aria-label="Menu główne"></nav></div></section>
 <section id="ng" class="okno" role="dialog" aria-modal="true" aria-label="Nowa gra" hidden><header><h2 tabindex="-1">Nowa gra</h2><button id="ngx">Wstecz</button></header><div class="tre" id="ngl"></div><footer><button id="ngg">Weź gotowego wojownika</button><button id="ngn" class="gl">Stwórz postać</button></footer></section>
 <section id="pm" class="okno prz sr" role="dialog" aria-modal="true" aria-label="Pauza" hidden><div class="kar"><h2 tabindex="-1">Pauza</h2><nav id="pml" class="mlist" aria-label="Pauza"></nav><button id="pmx" hidden></button></div></section>
 <section id="wc" class="okno" role="dialog" aria-modal="true" aria-label="Zapisy" hidden><header><h2 tabindex="-1" id="wch">Wczytaj grę</h2><button id="wcx">Wstecz</button></header><div class="tre lista" id="wcl"></div></section>

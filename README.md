@@ -1,4 +1,4 @@
-# ASCII Gate (AI SLOP)
+# Shadow of the Mad Warlock (AI SLOP)
 
 Izometryczne RPG dark fantasy narysowane znakami ASCII. Działa w przeglądarce, bez instalowania.
 
