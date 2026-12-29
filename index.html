@@ -226,7 +226,7 @@ body:has(#hd:not([hidden])) #dol,body:has(#hd:not([hidden])) #pasek{visibility:h
 <!-- TLO MENU -->
 <style>
 /* warstwa zakrywa grę przez cały czas poza rozgrywką (body bez klasy wgrze), także pod oknami otwieranymi z menu */
-#mgw{position:fixed;inset:0;z-index:7;background:#08070a;overflow:hidden}body.wgrze #mgw{display:none}
+#mgv{position:fixed;right:max(20px,3vw);bottom:10px;margin:0;font-size:13px;color:#b5a68f;text-shadow:0 1px 2px #000}#mgn{position:fixed;right:max(20px,3vw);bottom:40px;width:min(380px,34vw);max-height:min(520px,calc(100% - 64px));display:flex;flex-direction:column;background:#0a070899;border:1px solid #5a473a;border-radius:2px;color:#e2d6c2}#mgn.zam{width:auto;background:none;border:0}#mgn header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid #5a473a99}#mgn h3{margin:0;font-size:16px;color:#e0b565}#mgnx{min-width:36px;min-height:36px;padding:0}#mgno{padding:10px 16px}.mgns{overflow-y:auto;padding:12px 16px 14px;min-height:0}.mgns section+section{margin-top:14px;padding-top:12px;border-top:1px solid #5a473a66}.mgns h4{margin:0 0 6px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:14px;color:#cdbb9c}.mgns .naj h4{color:#e0b565}.mgns h4 small{font-size:12px;font-weight:400;color:#a3947e}.mgns ul{margin:0;padding-left:18px}.mgns li{font-size:13.5px;line-height:1.5;margin:3px 0;text-shadow:0 1px 2px #000}@media(max-width:980px){#mgn,#mgn.zam{position:static;flex:none;width:auto;max-width:560px;max-height:none;margin:0 16px 12px}#mgv{position:static;flex:none;margin:0 16px 14px;text-align:right}.mgns{max-height:320px}}#mgw{position:fixed;inset:0;z-index:7;background:#08070a;overflow:hidden}body.wgrze #mgw{display:none}
 #mgt{position:absolute;left:0;top:0;opacity:0}#mgt.jest{opacity:1;transition:opacity 3.5s cubic-bezier(.45,0,.4,1)}
 #mgw~#mg{background:none!important}body:not(.wgrze) #load{position:fixed;z-index:7}
 
@@ -412,7 +412,7 @@ root.filtrAscii=filtrAscii})(typeof window!=='undefined'?window:globalThis);
 #&amp; &amp; &amp;%  %#%####  &amp;###%&amp;   ##       #&amp;   ##  ##       ##%#
 &amp;#&amp;&amp;&amp;#@  ##   #&amp;  ## @@    #@       #@   #%  #%       &amp;# #%
 #%# ##&amp;  ##   #&amp;  ##  &amp;&amp;   %#       ##   @%  #%   @%  ##  %#
-##   #&amp;  ##   @%  &amp;#   ##  ###&amp;%#%   #@#&amp;#    ####&amp;   ##   &amp;#</pre><span>Shadow of the Mad Warlock</span></h2><nav id="mgl" class="mlist" aria-label="Menu główne"></nav></div></section>
+##   #&amp;  ##   @%  &amp;#   ##  ###&amp;%#%   #@#&amp;#    ####&amp;   ##   &amp;#</pre><span>Shadow of the Mad Warlock</span></h2><nav id="mgl" class="mlist" aria-label="Menu główne"></nav></div><aside id="mgn" aria-label="Nowości"></aside><p id="mgv"></p></section>
 <section id="ng" class="okno" role="dialog" aria-modal="true" aria-label="Nowa gra" hidden><header><h2 tabindex="-1">Nowa gra</h2><button id="ngx">Wstecz</button></header><div class="tre" id="ngl"></div><footer><button id="ngg">Weź gotowego wojownika</button><button id="ngn" class="gl">Stwórz postać</button></footer></section>
 <section id="pm" class="okno prz sr" role="dialog" aria-modal="true" aria-label="Pauza" hidden><div class="kar"><h2 tabindex="-1">Pauza</h2><nav id="pml" class="mlist" aria-label="Pauza"></nav><button id="pmx" hidden></button></div></section>
 <section id="wc" class="okno" role="dialog" aria-modal="true" aria-label="Zapisy" hidden><header><h2 tabindex="-1" id="wch">Wczytaj grę</h2><button id="wcx">Wstecz</button></header><div class="tre lista" id="wcl"></div></section>
@@ -4100,6 +4100,23 @@ Zaskoczenie	Surprised
 Osłona	Cover
 Działa:	Active:
 r.	rds
+Nowości	What’s new
+Zamknij nowości	Close the news
+Wersja {0}	Version {0}
+29 grudnia 2026	29 December 2026
+Okienko z nowościami w menu, uzupełniane przy każdej wersji	A window with news in the menu, updated with every version
+Numer wersji w prawym dolnym rogu menu	The version number in the bottom right corner of the menu
+Najsilniejsze potwory da się wreszcie trafić: ich klasa pancerza pasuje do możliwości postaci	The strongest monsters can finally be hit: their armour class matches what a character can reach
+Ikonki nad paskiem życia wroga pokazują działające na niego efekty	Icons above an enemy’s health bar show the effects working on it
+Paladyn, pierwsza ścieżka wojownika: od 5. poziomu oślepia, leczy i nasyca broń światłem	The paladin, the first warrior path: from level 5 it blinds, heals and fills weapons with light
+Uderzenie tarczą ma własną animację	Shield bash has its own animation
+Wojownik nie ma już szarży, pełnej obrony ani potężnego ataku	The warrior no longer has the charge, total defense or power attack
+Czarodziej wybiera zaklęcia: dwa na start i nowe co poziom	The wizard chooses spells: two to start with and a new one each level
+Zaklęcia odnawiają się po użyciu, bez limitu dziennego	Spells recharge after use, with no daily limit
+Wszystkie zaklęcia i umiejętności na jednej liście pod klawiszem Z	All spells and skills on one list under the Z key
+Trzy archetypy: wojownik, łotrzyk i czarodziej	Three archetypes: warrior, rogue and wizard
+Cztery statystyki, drzewko umiejętności i atuty co cztery poziomy	Four stats, a skill tree and feats every four levels
+Zwojów może używać każda postać	Every character can use scrolls
 </script>
 <script>
 {
@@ -8402,10 +8419,16 @@ async function kartaJ(t,r,R,C,wie){const D=await wczytaj('en.json'),e=D[t]?.[R.i
   else if(t==='atuty'){C.skr='';C.skrEn=D.atuty[r[0]]}
   C.dl.forEach(d=>d[2]=1);return C}
 // Menu widać od pierwszej klatki, zanim powstanie świat w tle.
+// [wersja, data, [nowości]], najnowsza na początku
+const NOWOSCI=[[32,"29 grudnia 2026",["Okienko z nowościami w menu, uzupełniane przy każdej wersji","Numer wersji w prawym dolnym rogu menu"]],[31,"29 grudnia 2026",["Najsilniejsze potwory da się wreszcie trafić: ich klasa pancerza pasuje do możliwości postaci","Ikonki nad paskiem życia wroga pokazują działające na niego efekty"]],[30,"29 grudnia 2026",["Paladyn, pierwsza ścieżka wojownika: od 5. poziomu oślepia, leczy i nasyca broń światłem","Uderzenie tarczą ma własną animację","Wojownik nie ma już szarży, pełnej obrony ani potężnego ataku"]],[29,"29 grudnia 2026",["Czarodziej wybiera zaklęcia: dwa na start i nowe co poziom","Zaklęcia odnawiają się po użyciu, bez limitu dziennego"]],[28,"29 grudnia 2026",["Wszystkie zaklęcia i umiejętności na jednej liście pod klawiszem Z"]],[26,"29 grudnia 2026",["Trzy archetypy: wojownik, łotrzyk i czarodziej","Cztery statystyki, drzewko umiejętności i atuty co cztery poziomy","Zwojów może używać każda postać"]]];
+let nowOtw=true;
+function rysNow(){put1('mgv',`Wersja ${NOWOSCI[0][0]}`);const B=$('mgn');B.classList.toggle('zam',!nowOtw);const pr=(v,f)=>{nowOtw=v;rysNow();$(f).focus({preventScroll:true})};
+  if(!nowOtw)return wloz(B,h('button',{id:'mgno',on:()=>pr(true,'mgnx')},'Nowości'));
+  wloz(B,h('header',null,h('h3',null,'Nowości'),h('button',{id:'mgnx',ariaLabel:'Zamknij nowości',on:()=>pr(false,'mgno')},'×')),h('div',{className:'mgns',tabIndex:0,role:'region',ariaLabel:'Nowości'},NOWOSCI.map(([v,d,L],i)=>h('section',{className:i?'':'naj'},h('h4',null,h('span',null,`Wersja ${v}`),h('small',null,d)),h('ul',null,L.map(t=>h('li',null,t)))))))}
 function menuNaStart(){jezykJ(OPC.jez);$('load').hidden=true;pokaz('mg');rysMenu()}
 function menuGl(zap=true){if(gra&&zap&&OPC.auto&&!moznaZap())zapisz('auto',true);if(cb.on)endFight();gra=false;portrety();keys.clear();toggleBag(false);czToggle(false);$('bag').hidden=true;seen.fill(1);vis.fill(1);mapaNr++;for(const q of houses)if(q)q.s=1;$('mimi').hidden=true;pokaz('mg');rysMenu()}
 const ostatni=()=>MIEJSCA.filter(s=>ZAP[s]).sort((a,b)=>ZAP[b].t-ZAP[a].t)[0];
-function rysMenu(){const o=ostatni(),z=o&&ZAP[o],B=$('mgl');wloz(B,z&&h('button',{on:()=>{pelnyG();wczytajGre(z)}},'Kontynuuj',h('small',null,`${z.n}, ${z.gdz}${z.dev?', tryb deweloperski':''}`)),h('button',{on:()=>{pelnyG();NG.trud=OPC.trud;NG.dev=0;pokaz('ng');rysNowa()}},'Nowa gra'),h('button',{on:()=>{pelnyG();NG.trud=OPC.trud;NG.dev=1;pokaz('ng');rysNowa()}},'Tryb deweloperski',h('small',null,'osobna gra: 20. poziom i cała księga')),h('button',{disabled:!z,on:()=>{zPow='mg';zapT='';pokaz('wc');rysZapisy()}},'Wczytaj grę'),h('button',{on:()=>{oPow='mg';pokaz('op');rysOpc()}},'Opcje'),h('button',{on:()=>{kPow='mg';ksiega()}},'Księga'),h('div',{className:'jez'},segJ(rysMenu)));}
+function rysMenu(){rysNow();const o=ostatni(),z=o&&ZAP[o],B=$('mgl');wloz(B,z&&h('button',{on:()=>{pelnyG();wczytajGre(z)}},'Kontynuuj',h('small',null,`${z.n}, ${z.gdz}${z.dev?', tryb deweloperski':''}`)),h('button',{on:()=>{pelnyG();NG.trud=OPC.trud;NG.dev=0;pokaz('ng');rysNowa()}},'Nowa gra'),h('button',{on:()=>{pelnyG();NG.trud=OPC.trud;NG.dev=1;pokaz('ng');rysNowa()}},'Tryb deweloperski',h('small',null,'osobna gra: 20. poziom i cała księga')),h('button',{disabled:!z,on:()=>{zPow='mg';zapT='';pokaz('wc');rysZapisy()}},'Wczytaj grę'),h('button',{on:()=>{oPow='mg';pokaz('op');rysOpc()}},'Opcje'),h('button',{on:()=>{kPow='mg';ksiega()}},'Księga'),h('div',{className:'jez'},segJ(rysMenu)));}
 let zPow='mg',oPow='mg',kPow=null,zapT='';
 // ── pomoc: spis sterowania ──
 const STER=()=>[
