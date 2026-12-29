@@ -260,7 +260,7 @@ function petla(t){ram=0;if(!widac())return;const d=t-ost;if(d>=48||!rys){ost=t;c
    // słabszy komputer: rzadsze klatki zamiast przycinania menu
    wolno=wolno*.9+(performance.now()-q)*.1}ram=wolno>40?setTimeout(()=>requestAnimationFrame(petla),wolno*2):requestAnimationFrame(petla)}
 let wolno=0;const rusz=()=>{if(!ram&&O&&widac()){ost=performance.now()-50;ram=requestAnimationFrame(petla)}};
-async function start(){mg=document.getElementById('mg');if(!mg)return;try{const r=await fetch('data/menu.json');if(!r.ok)throw 0;const d=await r.json(),ob=s=>{const i=new Image;i.src=s;return i.decode().then(()=>i)};const[zamek,maska,sm,blysk]=await Promise.all([d.zamek,d.maska,d.smok,d.blysk].map(ob));O={zamek,maska,blysk,smok:sm,kl:d.kl,pan:d.pan}}catch{return}
+async function start(){mg=document.getElementById('mg');if(!mg)return;try{const u='data/menu.json',r=await fetch(u,{cache:'no-cache'}).catch(()=>fetch(u));if(!r.ok)throw 0;const d=await r.json();if(!d.pan)throw 0;const ob=s=>{const i=new Image;i.src=s;return i.decode().then(()=>i)};const[zamek,maska,sm,blysk]=await Promise.all([d.zamek,d.maska,d.smok,d.blysk].map(ob));O={zamek,maska,blysk,smok:sm,kl:d.kl,pan:d.pan}}catch{return}
   tablica();MGLA=mgla();S=document.createElement('canvas');cv=document.createElement('canvas');cv.id='mgt';cv.setAttribute('aria-hidden','true');mg.prepend(cv);czas=14.6;new MutationObserver(rusz).observe(mg,{attributes:true,attributeFilter:['hidden']});document.addEventListener('visibilitychange',rusz);
   mg.classList.add('zamek');window.__menuTlo=true;rusz();requestAnimationFrame(()=>cv.classList.add('jest'))}
 window.__menu={klatka,get rys(){return rys},smok,get wolno(){return wolno},set czas(v){czas=v},get czas(){return czas},piorun};
@@ -6294,7 +6294,7 @@ function sheet(){const A=acOf(),a=atkOf(),b=$('stats');b.textContent='';const ro
 const czyste=k=>k.flat(Infinity).filter(x=>x!==null&&x!==undefined&&x!==false&&x!==''),wloz=(e,...k)=>e.replaceChildren(...czyste(k));
 const h=(t,a,...kids)=>{const e=document.createElement(t);for(const q in a||{}){if(q==='on')e.onclick=a.on;else if(q in e)e[q]=a[q];else e.setAttribute(q,a[q])}e.append(...czyste(kids));return e};
 let okno=null; // otwarte duże okno: 'bk' albo 'mk'; wtedy gra stoi
-const DANE={},wczytaj=n=>DANE[n]||(DANE[n]=fetch('data/'+n).then(r=>{if(!r.ok)throw Error(r.status);return n.endsWith('.json')?r.json():r.text()}).catch(e=>{delete DANE[n];throw e}));
+const DANE={},wczytaj=n=>DANE[n]||(DANE[n]=fetch('data/'+n,{cache:'no-cache'}).catch(()=>fetch('data/'+n)).then(r=>{if(!r.ok)throw Error(r.status);return n.endsWith('.json')?r.json():r.text()}).catch(e=>{delete DANE[n];throw e}));
 const KAT={w:'Broń i amunicja',a:'Pancerze i tarcze',g:'Światło',x:'Mikstury i oleje',z:'Zwoje',y:'Różdżki',r:'Pierścienie',b:'Berła',l:'Kostury',m:'Magiczne zbroje i tarcze',n:'Magiczna broń',o:'Cudowne przedmioty',t:'Artefakty',k:'Przedmioty przeklęte',e:'Przedmioty epickie',p:'Przedmioty psioniczne'};
 const KLA={Brd:'bard',Clr:'kapłan',Drd:'druid',Pal:'paladyn',Rgr:'tropiciel','Sor/Wiz':'zaklinacz i czarodziej'};
 const POLA=['Kości wytrzymałości','Inicjatywa','Szybkość','Klasa Pancerza','Bazowy atak/zwarcie','Atak','Pełny atak','Zajmowane pole/zasięg','Ataki specjalne','Cechy specjalne','Rzuty obronne','Cechy','Umiejętności','Atuty','Środowisko','Występowanie','Skala Wyzwania','Skarby','Charakter','Rozwój','Modyfikator poziomu'];
