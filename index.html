@@ -191,14 +191,18 @@ body.zapis #log#log{width:min(420px,44vw);display:block;max-height:min(46vh,380p
 </style></head><body>
 <!-- TLO MENU -->
 <style>
-#mgt{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity .9s}#mgt.jest{opacity:1}#mgp{position:relative;z-index:1}
-#mg.zamek{background:#08070a!important}
+/* warstwa zakrywa grę przez cały czas poza rozgrywką (body bez klasy wgrze), także pod oknami otwieranymi z menu */
+#mgw{position:fixed;inset:0;z-index:7;background:#08070a;overflow:hidden}body.wgrze #mgw{display:none}
+#mgt{position:absolute;left:0;top:0;opacity:0}#mgt.jest{opacity:1;transition:opacity 3.5s cubic-bezier(.45,0,.4,1)}
+#mgw~#mg{background:none!important}body:not(.wgrze) #load{position:fixed;z-index:7}
 </style>
+<div id="mgw" aria-hidden="true"><canvas id="mgt"></canvas></div>
 <script>
 // ───────────── TŁO MENU: zamek w burzy i nieumarły smok, wszystko ze znaków ASCII ─────────────
-// Osobny moduł: sam pilnuje, czy okno #mg jest otwarte. Obrazy leżą w data/menu.json (zamek, maska, arkusz klatek smoka).
-// Gdy tło jest gotowe, window.__menuTlo===true i gra nie musi pod spodem rysować świata.
-{const FT='"DejaVu Sans Mono","Cascadia Mono",Consolas,Menlo,"Liberation Mono",monospace',ZN=" .,:;'\"^_-~=+|/\\()[]{}<>!*#%@&$ovxYVTLJ7jrcPbdqpMW8",RAMPA=" .,:;-~=+*o#%&@",POZ=22,CYKL=30;
+// Osobny moduł: działa zawsze, gdy nie trwa rozgrywka. Pętla gry ustawia na body klasę wgrze. Obrazy leżą w data/menu.json (zamek, maska, arkusz klatek smoka).
+// Dopóki window.__menuTlo===true, gra nie rysuje świata pod spodem. Gdy brak danych, warstwa znika i wraca stare tło.
+window.__menuTlo=true;
+{const FT='"DejaVu Sans Mono","Cascadia Mono",Consolas,Menlo,"Liberation Mono",monospace',ZN=" .,:;'\"^_-~=+|/\\()[]{}<>!*#%@&$ovxYVTLJ7jrcPbdqpMW8",RAMPA=" .,:;-~=+*o#%&@",POZ=22,CYKL=25.5;
 const okr=(v,a,b)=>v<a?a:v>b?b:v,gl=(a,b,x)=>{x=okr((x-a)/(b-a),0,1);return x*x*(3-2*x)},sp=matchMedia('(prefers-reduced-motion:reduce)');
 let mg=null,cv=null,g=null,O=null,S=null,sg=null,TLO=null,CIEN=null,MGLA=null,ksz=null,atl=null,sx0=0,cw=0,kol=0,wie=0,K=null,LK=null,G=null,czas=0,ost=0,rys=0,bl=null,blT=6,wym='',ram=0;
 // kształt znaku dla każdego układu 3×4 próbek, tak samo jak w świecie gry
@@ -231,8 +235,8 @@ const tmp=document.createElement('canvas');
 function mgla(){const c=document.createElement('canvas');c.width=512;c.height=128;const q=c.getContext('2d');let z=11;const l=()=>(z=(z*16807)%2147483647)/2147483647;for(let i=0;i<90;i++){const x=l()*512,y=34+l()*70,r=18+l()*34,a=.05+l()*.10;for(const d of[-512,0,512]){const e=q.createRadialGradient(x+d,y,0,x+d,y,r);e.addColorStop(0,`rgba(205,204,216,${a})`);e.addColorStop(1,'rgba(205,204,216,0)');q.fillStyle=e;q.fillRect(x+d-r,y-r,2*r,2*r)}}return c}
 function piorun(){bl={t:0}}
 // Dwa przeloty w jednym cyklu: daleki za wieżami w lewo i bliski przed murami w prawo
-function smok(t){t%=CYKL;if(t>1&&t<13){const u=(t-1)/12;return{u,dal:1,x:1.16-1.5*u,y:.25+.055*Math.sin(u*7)-.05*u,w:.25+.07*Math.sin(u*Math.PI),k:1,ob:-.05+.09*Math.cos(u*7)}}
-  if(t>16&&t<27.5){const u=(t-16)/11.5,s=gl(0,.55,u);return{u,dal:0,x:-.62+2.15*u,y:.62-.27*s+.05*Math.sin(u*6),w:.48+.22*Math.sin(u*Math.PI),k:-1,ob:-.20*(1-gl(.1,.7,u))+.06*Math.sin(u*8)}}return null}
+function smok(t){t%=CYKL;if(t<12){const u=t/12;return{u,dal:1,x:1.16-1.5*u,y:.25+.055*Math.sin(u*7)-.05*u,w:.25+.07*Math.sin(u*Math.PI),k:1,ob:-.05+.09*Math.cos(u*7)}}
+  if(t>13&&t<25){const u=(t-13)/12,s=gl(0,.55,u);return{u,dal:0,x:-.62+2.15*u,y:.62-.27*s+.05*Math.sin(u*6),w:.48+.22*Math.sin(u*Math.PI),k:-1,ob:-.20*(1-gl(.1,.7,u))+.06*Math.sin(u*8)}}return null}
 function rysSmok(t){const p=smok(t);if(!p)return 0;const[w,h,n,k]=O.kl,cy=t*(p.dal?1.05:.78),sz=Math.sin(t*.55)>.62?.0:1,fz=((cy%1)+1)%1,i=(sz?Math.floor(fz*n):Math.round(1+Math.sin(t*2)*.6))%n,q=p.dal?tmp.getContext('2d'):sg,W=p.w*G.w*(G.pion?1.05:1),H=W*h/w*G.ay/G.ax;
   const X=G.pion?G.x+p.x*G.w:p.dal?S.width+W*G.ax*.5-(S.width+W*G.ax)*p.u:(p.x*.94+.03)*S.width,Y=p.y*(G.pion?S.height*.8:S.height);
   if(p.dal)q.clearRect(0,0,S.width,S.height);q.save();q.translate(X,Y);q.scale(G.ax,G.ay);q.rotate(p.ob*p.k);q.scale(p.k/G.ax,1/G.ay);if(p.dal)q.globalAlpha=.92;q.imageSmoothingQuality='high';q.drawImage(O.smok,i%k*w,(i/k|0)*h,w,h,-W/2,-H/2,W,H);q.restore();
@@ -255,14 +259,16 @@ function znaki(){const w=S.width,D=sg.getImageData(0,0,w,S.height).data,h=cw*2,J
     if(n===K[i])continue;K[i]=n;zm++;const x=k*cw,y=r*h;g.fillStyle=LK[ba][T];g.fillRect(x,y,cw,h);if(z)g.drawImage(atl,z*cw,(ba*POZ+F)*h,cw,h,x,y,cw,h)}return zm}
 const ZID=[...RAMPA].map(c=>ZN.indexOf(c));
 function klatka(dt){uklad();if(!G)return;czas+=dt;scena(dt);znaki();rys++}
-const widac=()=>mg&&!mg.hidden;
+const widac=()=>mg&&!document.body.classList.contains('wgrze');
 function petla(t){ram=0;if(!widac())return;const d=t-ost;if(d>=48||!rys){ost=t;const q=performance.now();klatka(Math.min(.12,d/1000));
    // słabszy komputer: rzadsze klatki zamiast przycinania menu
    wolno=wolno*.9+(performance.now()-q)*.1}ram=wolno>40?setTimeout(()=>requestAnimationFrame(petla),wolno*2):requestAnimationFrame(petla)}
 let wolno=0;const rusz=()=>{if(!ram&&O&&widac()){ost=performance.now()-50;ram=requestAnimationFrame(petla)}};
-async function start(){mg=document.getElementById('mg');if(!mg)return;try{const u='data/menu.json',r=await fetch(u,{cache:'no-cache'}).catch(()=>fetch(u));if(!r.ok)throw 0;const d=await r.json();if(!d.pan)throw 0;const ob=s=>{const i=new Image;i.src=s;return i.decode().then(()=>i)};const[zamek,maska,sm,blysk]=await Promise.all([d.zamek,d.maska,d.smok,d.blysk].map(ob));O={zamek,maska,blysk,smok:sm,kl:d.kl,pan:d.pan}}catch{return}
-  tablica();MGLA=mgla();S=document.createElement('canvas');cv=document.createElement('canvas');cv.id='mgt';cv.setAttribute('aria-hidden','true');mg.prepend(cv);czas=14.6;new MutationObserver(rusz).observe(mg,{attributes:true,attributeFilter:['hidden']});document.addEventListener('visibilitychange',rusz);
-  mg.classList.add('zamek');window.__menuTlo=true;rusz();requestAnimationFrame(()=>cv.classList.add('jest'))}
+async function start(){mg=document.getElementById('mgw');cv=document.getElementById('mgt');try{const u='data/menu.json',r=await fetch(u,{cache:'no-cache'}).catch(()=>fetch(u));if(!r.ok)throw 0;const d=await r.json();if(!d.pan)throw 0;const ob=s=>{const i=new Image;i.src=s;return i.decode().then(()=>i)};const[zamek,maska,sm,blysk]=await Promise.all([d.zamek,d.maska,d.smok,d.blysk].map(ob));O={zamek,maska,blysk,smok:sm,kl:d.kl,pan:d.pan}}catch{mg.remove();mg=null;window.__menuTlo=false;return}
+  tablica();MGLA=mgla();S=document.createElement('canvas');
+  // wejście z ciemności: przy starcie i po każdym powrocie z gry do menu
+  let bylo=false;const stan=()=>{const w=widac();if(w===bylo)return;bylo=w;cv.classList.remove('jest');if(!w)return;czas=12.4;bl=null;blT=7;rusz();void cv.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add('jest')))};
+  new MutationObserver(stan).observe(document.body,{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',rusz);stan()}
 window.__menu={klatka,get rys(){return rys},smok,get wolno(){return wolno},set czas(v){czas=v},get czas(){return czas},piorun};
 document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start()}
 </script>
@@ -7504,7 +7510,7 @@ function start(d){
   camX=pc(me.x,me.y);camY=pr(me.x,me.y,me.z+.6);look();for(let i=0;i<N*N;i++)vis[i]=seen[i]=want[i];
   $('load').hidden=true;if(gra)wstep();else{const o=okno;menuGl();if(o&&o!=='mg')pokaz(o)}window.__gotowe=1;
   let last=performance.now();
-  const loop=t=>{const dt=clamp((t-last)/1000,0,.05);last=t;DZ.klatka();if(!gra){if(!calm)time+=dt;const a=time*.035,X=17+8*Math.sin(a),Y=16+7*Math.cos(a*1.3);camX+=(pc(X,Y)-camX)*Math.min(1,dt);camY+=(pr(X,Y,.6)-camY)*Math.min(1,dt);shiftX+=((view.clientWidth>900&&okno==='mg'?-view.clientWidth*.16:0)*cv.width/view.clientWidth/px-shiftX)*Math.min(1,dt*3);iskry(dt);if(cols&&okno==='mg'&&!window.__menuTlo){draw();hud()}if(!window.__stop)requestAnimationFrame(loop);return}if(obrK)krokObrotu(dt);if(okno==='mp'&&mapZak==='swiat')ruszMape(dt);if(!cb.pause&&!okno){if(!calm)time+=dt;for(let q=dt*OPC.tempo;q>1e-5;q-=.05)update(Math.min(q,.05))}mini(dt);const f=1-Math.exp(-dt*7);camX+=(pc(me.x,me.y)-camX)*f;{const b=$('bag');let w=0;if(!b.hidden){const W=view.clientWidth,L=b.offsetLeft,R=W-L-b.offsetWidth;if(Math.max(L,R)>240)w=(L>=R?W/2-L/2:-(W/2-R/2))*cv.width/W/px}shiftX+=(w-shiftX)*f}camY+=(pr(me.x,me.y,(me.cl?me.z:me.sz)+.6)-camY)*f;if(cols&&!okno||okno==='hd'||okno==='pm'){aimAt();draw();hud()}if(!obrK)dorysuj(5);if(!window.__stop)requestAnimationFrame(loop)};
+  const loop=t=>{const dt=clamp((t-last)/1000,0,.05);last=t;DZ.klatka();document.body.classList.toggle('wgrze',gra);if(!gra){if(!calm)time+=dt;const a=time*.035,X=17+8*Math.sin(a),Y=16+7*Math.cos(a*1.3);camX+=(pc(X,Y)-camX)*Math.min(1,dt);camY+=(pr(X,Y,.6)-camY)*Math.min(1,dt);shiftX+=((view.clientWidth>900&&okno==='mg'?-view.clientWidth*.16:0)*cv.width/view.clientWidth/px-shiftX)*Math.min(1,dt*3);iskry(dt);if(cols&&okno==='mg'&&!window.__menuTlo){draw();hud()}if(!window.__stop)requestAnimationFrame(loop);return}if(obrK)krokObrotu(dt);if(okno==='mp'&&mapZak==='swiat')ruszMape(dt);if(!cb.pause&&!okno){if(!calm)time+=dt;for(let q=dt*OPC.tempo;q>1e-5;q-=.05)update(Math.min(q,.05))}mini(dt);const f=1-Math.exp(-dt*7);camX+=(pc(me.x,me.y)-camX)*f;{const b=$('bag');let w=0;if(!b.hidden){const W=view.clientWidth,L=b.offsetLeft,R=W-L-b.offsetWidth;if(Math.max(L,R)>240)w=(L>=R?W/2-L/2:-(W/2-R/2))*cv.width/W/px}shiftX+=(w-shiftX)*f}camY+=(pr(me.x,me.y,(me.cl?me.z:me.sz)+.6)-camY)*f;if(cols&&!okno||okno==='hd'||okno==='pm'){aimAt();draw();hud()}if(!obrK)dorysuj(5);if(!window.__stop)requestAnimationFrame(loop)};
   requestAnimationFrame(loop);
   window.claude?.hot?.snapshot?.(()=>gra&&!wDrodze?zapis():{v:5})}
 const hot=window.claude?.hot,go=d=>setTimeout(()=>{try{start(d)}catch(e){console.error(e);pokaz(null);fail('Nie udało się uruchomić gry: '+e.message)}},60);
