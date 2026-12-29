@@ -193,7 +193,6 @@ body.zapis #log#log{width:min(420px,44vw);display:block;max-height:min(46vh,380p
 <style>
 #mgt{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity .9s}#mgt.jest{opacity:1}#mgp{position:relative;z-index:1}
 #mg.zamek{background:#08070a!important}
-@media(prefers-reduced-motion:reduce){#mgt{transition:none}}
 </style>
 <script>
 // ───────────── TŁO MENU: zamek w burzy i nieumarły smok, wszystko ze znaków ASCII ─────────────
@@ -210,21 +209,23 @@ function tablica(){ksz=new Uint8Array(4096);const w=24,h=48,c=document.createEle
 const PUN=[[[9,8,12],[74,74,92],[164,158,162],[240,231,212]],[[20,10,5],[140,70,26],[232,160,74],[255,232,170]],[[24,4,4],[150,20,16],[236,52,34],[255,150,110]]];
 const barwa=(k,t)=>{const p=PUN[k],x=okr(t,0,.999)*3,i=x|0,f=x-i;return p[i].map((v,j)=>v+(p[i+1][j]-v)*f|0)};
 function uklad(){const W=mg.clientWidth||innerWidth,H=mg.clientHeight||innerHeight,dp=Math.min(2,devicePixelRatio||1),nw=[W,H,dp].join();if(nw===wym||!W||!H)return;wym=nw;
-  const cs=W<700?4:W>1750?6:5;cw=Math.max(4,Math.round(cs*dp));kol=Math.ceil(W*dp/cw);wie=Math.ceil(H*dp/(cw*2));cv.width=kol*cw;cv.height=wie*cw*2;cv.style.width=kol*cw/dp+'px';cv.style.height=wie*cw*2/dp+'px';g=cv.getContext('2d',{alpha:false});g.fillStyle='#08070a';g.fillRect(0,0,cv.width,cv.height);
+  const cs=W<700?4:W>1750?Math.max(6,Math.round(W/420)):5;cw=Math.max(4,Math.round(cs*dp));kol=Math.ceil(W*dp/cw);wie=Math.ceil(H*dp/(cw*2));cv.width=kol*cw;cv.height=wie*cw*2;cv.style.width=kol*cw/dp+'px';cv.style.height=wie*cw*2/dp+'px';g=cv.getContext('2d',{alpha:false});g.fillStyle='#08070a';g.fillRect(0,0,cv.width,cv.height);
   S.width=kol*3;S.height=wie*4;sg=S.getContext('2d',{willReadFrequently:true});K=new Int32Array(kol*wie).fill(-1);
   // atlas: znaki × poziomy jasności × 3 barwy
   const h=cw*2,A=document.createElement('canvas');A.width=ZN.length*cw;A.height=POZ*3*h;const q=A.getContext('2d');q.font=`bold ${h*.84}px ${FT}`;const s=cw/q.measureText('M').width;
   for(let b=0;b<3;b++)for(let p=0;p<POZ;p++){q.fillStyle=`rgb(${barwa(b,p/(POZ-1))})`;for(let i=1;i<ZN.length;i++){q.save();q.beginPath();q.rect(i*cw,(b*POZ+p)*h,cw,h);q.clip();q.setTransform(s,0,0,1,i*cw,(b*POZ+p)*h+h*.77);q.fillText(ZN[i],0,0);q.restore()}}atl=A;
   LK=[0,1,2].map(b=>Array.from({length:POZ},(_,p)=>`rgb(${barwa(b,p/(POZ-1)*.62).map(v=>v*.72|0)})`));
   // scena w próbkach; próbka ma 1/3 na 1/4 znaku, czyli proporcje 2:3
-  const iw=O.zamek.naturalWidth,ih=O.zamek.naturalHeight,pion=W/H<.95,sk=pion?Math.max(W/iw,H/ih):H/800,w=iw*sk,x0=pion?(W-w)/2:Math.max(W-w,(W-w)/2),y0=pion?H-ih*sk:-8*sk,ax=S.width/W,ay=S.height/H;
+  const iw=O.pan[2],ih=O.zamek.naturalHeight,pion=W/H<.95,sk=pion?Math.max(W/iw,H/ih):H/800,w=iw*sk,x0=pion?(W-w)/2:W-w-Math.max(0,W-w-700)*.35,y0=pion?H-ih*sk:-8*sk,ax=S.width/W,ay=S.height/H;
   G={x:x0*ax,y:y0*ay,w:w*ax,h:ih*sk*ay,ax,ay,W,H,sk,pion};
   TLO=document.createElement('canvas');TLO.width=S.width;TLO.height=S.height;const t=TLO.getContext('2d');t.imageSmoothingQuality='high';t.fillStyle='#000';t.fillRect(0,0,S.width,S.height);
-  t.drawImage(O.zamek,G.x,G.y,G.w,G.h);for(let x=G.x-G.w,o=1;x>-G.w;x-=G.w,o^=1){t.save();if(o){t.translate(x+G.w,0);t.scale(-1,1);t.drawImage(O.zamek,0,G.y,G.w+1,G.h)}else t.drawImage(O.zamek,x,G.y,G.w+1,G.h);t.restore()}
+  // panorama z jednym zamkiem; gdy ekran jest jeszcze szerszy, rozciąga się jej skrajny pas
+  panorama(t,O.zamek);
   // przyciemnienie pod napisami i na brzegach
   CIEN=document.createElement('canvas');CIEN.width=S.width;CIEN.height=S.height;const c=CIEN.getContext('2d');let e=c.createLinearGradient(0,0,S.width,0);if(pion){e=c.createLinearGradient(0,0,0,S.height);e.addColorStop(0,'rgba(8,7,10,.35)');e.addColorStop(.16,'rgba(8,7,10,.68)');e.addColorStop(.3,'rgba(8,7,10,.68)');e.addColorStop(.5,'rgba(8,7,10,.4)');e.addColorStop(1,'rgba(8,7,10,.4)');c.fillStyle=e;c.fillRect(0,0,S.width,S.height)}else{const r=okr(620/W,.3,.62);e.addColorStop(0,'rgba(8,7,10,.93)');e.addColorStop(r*.62,'rgba(8,7,10,.80)');e.addColorStop(r*1.12,'rgba(8,7,10,0)');c.fillStyle=e;c.fillRect(0,0,S.width,S.height)}
   e=c.createLinearGradient(0,S.height*.72,0,S.height);e.addColorStop(0,'rgba(8,7,10,0)');e.addColorStop(1,'rgba(8,7,10,.6)');c.fillStyle=e;c.fillRect(0,0,S.width,S.height);
   tmp.width=S.width;tmp.height=S.height}
+function panorama(q,i){const[le,pw,w]=O.pan,s=G.w/w,x=G.x-le*s,W=pw*s;if(x>0)q.drawImage(i,0,0,60,i.naturalHeight,0,G.y,x+1,G.h);if(x+W<S.width)q.drawImage(i,pw-60,0,60,i.naturalHeight,x+W-1,G.y,S.width-x-W+1,G.h);q.drawImage(i,x,G.y,W,G.h)}
 const tmp=document.createElement('canvas');
 // pasmo mgły, które daje się powtarzać w poziomie
 function mgla(){const c=document.createElement('canvas');c.width=512;c.height=128;const q=c.getContext('2d');let z=11;const l=()=>(z=(z*16807)%2147483647)/2147483647;for(let i=0;i<90;i++){const x=l()*512,y=34+l()*70,r=18+l()*34,a=.05+l()*.10;for(const d of[-512,0,512]){const e=q.createRadialGradient(x+d,y,0,x+d,y,r);e.addColorStop(0,`rgba(205,204,216,${a})`);e.addColorStop(1,'rgba(205,204,216,0)');q.fillStyle=e;q.fillRect(x+d-r,y-r,2*r,2*r)}}return c}
@@ -233,14 +234,14 @@ function piorun(){bl={t:0}}
 function smok(t){t%=CYKL;if(t>1&&t<13){const u=(t-1)/12;return{u,dal:1,x:1.16-1.5*u,y:.25+.055*Math.sin(u*7)-.05*u,w:.25+.07*Math.sin(u*Math.PI),k:1,ob:-.05+.09*Math.cos(u*7)}}
   if(t>16&&t<27.5){const u=(t-16)/11.5,s=gl(0,.55,u);return{u,dal:0,x:-.62+2.15*u,y:.62-.27*s+.05*Math.sin(u*6),w:.48+.22*Math.sin(u*Math.PI),k:-1,ob:-.20*(1-gl(.1,.7,u))+.06*Math.sin(u*8)}}return null}
 function rysSmok(t){const p=smok(t);if(!p)return 0;const[w,h,n,k]=O.kl,cy=t*(p.dal?1.05:.78),sz=Math.sin(t*.55)>.62?.0:1,fz=((cy%1)+1)%1,i=(sz?Math.floor(fz*n):Math.round(1+Math.sin(t*2)*.6))%n,q=p.dal?tmp.getContext('2d'):sg,W=p.w*G.w*(G.pion?1.05:1),H=W*h/w*G.ay/G.ax;
-  const X=G.pion?G.x+p.x*G.w:p.dal?G.x+p.x*G.w:(p.x*.94+.03)*S.width,Y=p.y*(G.pion?S.height*.8:S.height);
+  const X=G.pion?G.x+p.x*G.w:p.dal?S.width+W*G.ax*.5-(S.width+W*G.ax)*p.u:(p.x*.94+.03)*S.width,Y=p.y*(G.pion?S.height*.8:S.height);
   if(p.dal)q.clearRect(0,0,S.width,S.height);q.save();q.translate(X,Y);q.scale(G.ax,G.ay);q.rotate(p.ob*p.k);q.scale(p.k/G.ax,1/G.ay);if(p.dal)q.globalAlpha=.92;q.imageSmoothingQuality='high';q.drawImage(O.smok,i%k*w,(i/k|0)*h,w,h,-W/2,-H/2,W,H);q.restore();
   if(p.dal){q.save();q.globalCompositeOperation='destination-out';q.drawImage(O.maska,G.x,G.y,G.w,G.h);q.restore();sg.drawImage(tmp,0,0)}return p.dal?0:Math.sin(p.u*Math.PI)}
 const OGN=[[.4585,.3765,.030],[.6596,.4005,.034],[.394,.474,.018],[.310,.674,.016]];
 function scena(dt){sg.globalCompositeOperation='source-over';sg.drawImage(TLO,0,0);
   // błyskawice
-  if(!sp.matches){blT-=dt;const p=smok(czas);if(blT<0){piorun();blT=5+Math.random()*7;if(p)blT*=.7}}if(bl){bl.t+=dt;const a=bl.t<.09?1:bl.t<.16?.25:bl.t<.26?.85:Math.max(0,.6-(bl.t-.26)*1.3);if(a<=0)bl=null;else{// piorun z ryciny rozświetla niebo za zamkiem
-     sg.save();sg.globalCompositeOperation='lighter';sg.globalAlpha=a*.7;sg.drawImage(O.blysk,G.x,G.y,G.w,G.h);if(G.x>0){sg.translate(G.x,0);sg.scale(-1,1);sg.globalAlpha=a*.35;sg.drawImage(O.blysk,0,G.y,G.w,G.h)}sg.restore()}}
+  {blT-=dt;const p=smok(czas);if(blT<0){piorun();blT=5+Math.random()*7;if(p)blT*=.7}}if(bl){bl.t+=dt;const a=sp.matches?.6*Math.sin(Math.min(1,bl.t/1.2)*Math.PI)+(bl.t<1.2?.001:-1):bl.t<.09?1:bl.t<.16?.25:bl.t<.26?.85:Math.max(0,.6-(bl.t-.26)*1.3);if(a<=0)bl=null;else{// piorun z ryciny rozświetla niebo za zamkiem
+     sg.save();sg.globalCompositeOperation='lighter';sg.globalAlpha=a*.7;panorama(sg,O.blysk);sg.restore()}}
   // ognie na murach
   sg.globalCompositeOperation='lighter';for(let i=0;i<OGN.length;i++){const[a,b,r]=OGN[i],m=.72+.18*Math.sin(czas*9+i*3)+.14*Math.sin(czas*23+i*7),X=G.x+a*G.w,Y=G.y+b*G.h,R=r*G.w*(.9+.2*m);sg.save();sg.translate(X,Y);sg.scale(1,G.ay/G.ax);const e=sg.createRadialGradient(0,0,0,0,0,R);e.addColorStop(0,`rgba(255,170,60,${.95*m})`);e.addColorStop(.35,`rgba(190,92,20,${.5*m})`);e.addColorStop(1,'rgba(120,40,0,0)');sg.fillStyle=e;sg.fillRect(-R,-R,2*R,2*R);sg.restore()}
   sg.globalCompositeOperation='source-over';const dalej=(smok(czas)||{}).dal;if(dalej)rysSmok(czas);
@@ -254,13 +255,13 @@ function znaki(){const w=S.width,D=sg.getImageData(0,0,w,S.height).data,h=cw*2,J
     if(n===K[i])continue;K[i]=n;zm++;const x=k*cw,y=r*h;g.fillStyle=LK[ba][T];g.fillRect(x,y,cw,h);if(z)g.drawImage(atl,z*cw,(ba*POZ+F)*h,cw,h,x,y,cw,h)}return zm}
 const ZID=[...RAMPA].map(c=>ZN.indexOf(c));
 function klatka(dt){uklad();if(!G)return;czas+=dt;scena(dt);znaki();rys++}
-const widac=()=>mg&&!mg.hidden&&!document.hidden;
+const widac=()=>mg&&!mg.hidden;
 function petla(t){ram=0;if(!widac())return;const d=t-ost;if(d>=48||!rys){ost=t;const q=performance.now();klatka(Math.min(.12,d/1000));
    // słabszy komputer: rzadsze klatki zamiast przycinania menu
-   wolno=wolno*.9+(performance.now()-q)*.1}if(sp.matches&&rys)return;ram=wolno>40?setTimeout(()=>requestAnimationFrame(petla),wolno*2):requestAnimationFrame(petla)}
-let wolno=0;const rusz=()=>{if(!ram&&O&&widac()){ost=performance.now()-50;if(sp.matches){czas=21.6;wym='';rys=0}ram=requestAnimationFrame(petla)}};
-async function start(){mg=document.getElementById('mg');if(!mg)return;try{const r=await fetch('data/menu.json');if(!r.ok)throw 0;const d=await r.json(),ob=s=>{const i=new Image;i.src=s;return i.decode().then(()=>i)};const[zamek,maska,sm,blysk]=await Promise.all([d.zamek,d.maska,d.smok,d.blysk].map(ob));O={zamek,maska,blysk,smok:sm,kl:d.kl}}catch{return}
-  tablica();MGLA=mgla();S=document.createElement('canvas');cv=document.createElement('canvas');cv.id='mgt';cv.setAttribute('aria-hidden','true');mg.prepend(cv);czas=14.6;new MutationObserver(rusz).observe(mg,{attributes:true,attributeFilter:['hidden']});addEventListener('resize',()=>{if(sp.matches){rys=0;rusz()}});document.addEventListener('visibilitychange',rusz);sp.addEventListener?.('change',rusz);
+   wolno=wolno*.9+(performance.now()-q)*.1}ram=wolno>40?setTimeout(()=>requestAnimationFrame(petla),wolno*2):requestAnimationFrame(petla)}
+let wolno=0;const rusz=()=>{if(!ram&&O&&widac()){ost=performance.now()-50;ram=requestAnimationFrame(petla)}};
+async function start(){mg=document.getElementById('mg');if(!mg)return;try{const r=await fetch('data/menu.json');if(!r.ok)throw 0;const d=await r.json(),ob=s=>{const i=new Image;i.src=s;return i.decode().then(()=>i)};const[zamek,maska,sm,blysk]=await Promise.all([d.zamek,d.maska,d.smok,d.blysk].map(ob));O={zamek,maska,blysk,smok:sm,kl:d.kl,pan:d.pan}}catch{return}
+  tablica();MGLA=mgla();S=document.createElement('canvas');cv=document.createElement('canvas');cv.id='mgt';cv.setAttribute('aria-hidden','true');mg.prepend(cv);czas=14.6;new MutationObserver(rusz).observe(mg,{attributes:true,attributeFilter:['hidden']});document.addEventListener('visibilitychange',rusz);
   mg.classList.add('zamek');window.__menuTlo=true;rusz();requestAnimationFrame(()=>cv.classList.add('jest'))}
 window.__menu={klatka,get rys(){return rys},smok,get wolno(){return wolno},set czas(v){czas=v},get czas(){return czas},piorun};
 document.readyState==='loading'?addEventListener('DOMContentLoaded',start):start()}
