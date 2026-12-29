@@ -3768,7 +3768,7 @@ function sciete(p){if(p.nw)return p.nw[0]*KX+p.nw[1]*KY>.06;const[x,y]=p.sc,l=Ma
 const przedDomem=p=>{const l=Math.hypot(KX,KY),a=KX/l,b=KY/l;for(let t=.3;t<Math.min(4,.6+p.bb[5]*1.6);t+=.4)for(const q of[-.6,0,.6])if(within((p.bb[0]+p.bb[3])/2-a*t-b*q,(p.bb[1]+p.bb[4])/2-b*t+a*q))return true;return false};
 const widoczne=l=>l.filter(p=>l===LB&&!p.bid&&!p.nw&&!p.sc&&!p.ground&&p.bb[5]>.6&&!within((p.bb[0]+p.bb[3])/2,(p.bb[1]+p.bb[4])/2,.25)?!przedDomem(p):l===LA&&p.nw||!p.nw&&!p.sc||sciete(p)===!!p.nis);
 function nowyRys(list,C0,R0,W,H,sm){const n=W*H,L_=list,P=new Float32Array(L_.length*4);L_.forEach((p,i)=>{obrys(p.bb);P[i*4]=qa;P[i*4+1]=qb;P[i*4+2]=qc;P[i*4+3]=qd});const kw=Math.ceil(W/KW1),kr=Math.ceil(H/KR1);
-  return{C0,R0,W,H,list:L_,P,sm,kw,kr,got:new Uint8Array(kw*kr),reszta:kw*kr,nast:0,ka:KA,od:new Int32Array(n).fill(-2),ch:new Uint8Array(n),f:new Uint8Array(n*3),b:new Uint8Array(n*3),sf:new Uint8Array(n),sb:new Uint8Array(n),e:new Uint8Array(n),z:new Float32Array(n).fill(-9),x:new Float32Array(n),y:new Float32Array(n),t:new Uint8Array(n),bid:new Uint8Array(n),oid:new Uint8Array(n)}}
+  return{C0,R0,W,H,list:L_,P,sm,kw,kr,got:new Uint8Array(kw*kr),reszta:kw*kr,nast:0,ka:KA,od:new Int32Array(n).fill(-2),ch:new Uint8Array(n),f:new Uint8Array(n*3),b:new Uint8Array(n*3),sf:new Uint8Array(n),sb:new Uint8Array(n),e:new Uint8Array(n),z:new Float32Array(n).fill(-9),x:new Float32Array(n),y:new Float32Array(n),t:new Uint8Array(n),bid:new Uint8Array(n),oid:new Uint16Array(n)}}
 const gotowyZnak=(w,m)=>!w.got||!!w.got[((m/w.W|0)/KR1|0)*w.kw+((m%w.W)/KW1|0)];
 const rzB={};
 function kawalek(o,k){o.got[k]=1;o.reszta--;const cx=(k%o.kw)*KW1,cy=(k/o.kw|0)*KR1,W=Math.min(KW1,o.W-cx),H=Math.min(KR1,o.H-cy),C0=o.C0+cx-1,R0=o.R0+cy-1,w=(W+2)*SX,h=(H+2)*SY,q0=w*h,{list,sm}=o;
@@ -3795,7 +3795,7 @@ function znakSw(o,n,C,Rr,rnd,p,z0,gx,gy){cell(C,Rr,rnd,false);
     const z=p?z0:0;o.z[n]=z;o.x[n]=p&&p.base?p.base[0]:gx+z*KX;o.y[n]=p&&p.base?p.base[1]:gy+z*KY;if(p){o.bid[n]=p.bid||0;o.oid[n]=p.oid||0}}
 // Szybki podgląd na czas obrotu: jedna próbka na znak, tylko w kadrze.
 function szybki(list,C0,R0,W,H,sm){const n=W*H,zb=new Float32Array(n).fill(-9),id=new Int32Array(n).fill(-1),lam=new Uint8Array(n),amb=new Uint8Array(n),face=new Uint8Array(n);
-  const o={C0,R0,W,H,ka:KA,ch:new Uint8Array(n),f:new Uint8Array(n*3),b:new Uint8Array(n*3),sf:new Uint8Array(n),sb:new Uint8Array(n),e:new Uint8Array(n),z:new Float32Array(n).fill(-9),x:new Float32Array(n),y:new Float32Array(n),t:new Uint8Array(n),bid:new Uint8Array(n),oid:new Uint8Array(n)};
+  const o={C0,R0,W,H,ka:KA,ch:new Uint8Array(n),f:new Uint8Array(n*3),b:new Uint8Array(n*3),sf:new Uint8Array(n),sb:new Uint8Array(n),e:new Uint8Array(n),z:new Float32Array(n).fill(-9),x:new Float32Array(n),y:new Float32Array(n),t:new Uint8Array(n),bid:new Uint8Array(n),oid:new Uint16Array(n)};
   for(let pi=0;pi<list.length;pi++){const p=list[pi];obrys(p.bb);if(qa>C0+W||qb<C0||qc>R0+H||qd<R0)continue;const i0=Math.max(0,Math.round(qa-C0-.5)),i1=Math.min(W-1,Math.round(qb-C0-.5)),j0=Math.max(0,Math.round(qc-R0-.5)),j1=Math.min(H-1,Math.round(qd-R0-.5));
     for(let j=j0;j<=j1;j++){const r=(R0+j+.5)/HH;for(let i=i0;i<=i1;i++){const c=(C0+i+.5)/HW;if(hit(p,(c*OA+r*OB)/2,(r*OA-c*OB)/2,KX,KY)){const q=j*W+i;if(hz>zb[q]&&hz>=-.01){zb[q]=hz;id[q]=pi;lam[q]=255*Math.max(0,nx*L[0]+ny*L[1]+nz*L[2]);amb[q]=clamp(150+75*nz+45*(nx*KS+ny*KC)-10*(nx*KC-ny*KS),60,255);face[q]=nz>.8?0:Math.abs(nx)>Math.abs(ny)?(nz<.2?1:3):2}}}}}
   for(let j=0;j<H;j++)for(let i=0;i<W;i++){const q=j*W+i,c=(C0+i+.5)/HW,r=(R0+j+.5)/HH,gx=(c*OA+r*OB)/2,gy=(r*OA-c*OB)/2;if(id[q]<0&&(gx<0||gy<0||gx>=N||gy>=N))continue;
@@ -5727,7 +5727,7 @@ function draw(){
     const sf=w.sf[n]/255,sb=w.sb[n]/255,e=w.e[n]/255*(t===T.GLOW?1:.2+night),m=n*3;
     for(let j=0;j<3;j++){const l=j?j===1?lg:lb:lr,g=mist*(118+6*j)*(amb[j]*1.1+l*.5);let F=w.f[m+j]*h*(amb[j]+sun[j]*sf+l)+w.f[m+j]*e+g*1.5,B=w.b[m+j]*(amb[j]+sun[j]*sb+l)+w.f[m+j]*e*.55+g;F*=f;B*=f;FF[k+j]=F>255?255:F;BB[k+j]=B>255?255:B}
     FF[k+3]=ch}
-  if(swieci()){const z0=.62+(calm?0:.12*Math.sin(performance.now()/260)),D_=open?[]:things.filter(t=>t&&t.door&&fog(seen,t.x,t.y+.6)>.3),K_=open?[]:drab;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const i=r*cols+c;if(!FF[i*4+3]&&!BB[i*4])continue;const q=pick(c+ox,r+oy);if(!q)continue;const w=q[0],n=q[1],x=w.x[n],y=w.y[n],z=w.z[n],o=w.oid[n];if(z<-5)continue;let ok=0;if(o){const t=things[o];ok=t&&t.name&&!t.door&&!t.npc&&!skrPusta(t)&&!(open&&w===world)&&fog(seen,x,y)>.3}
+  if(swieci()){const z0=.62+(calm?0:.12*Math.sin(performance.now()/260)),D_=open?[]:things.filter(t=>t&&t.door&&fog(seen,t.x,t.y+.6)>.3),K_=open?[]:drab;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const i=r*cols+c;if(!FF[i*4+3]&&!BB[i*4])continue;const q=pick(c+ox,r+oy);if(!q)continue;const w=q[0],n=q[1],x=w.x[n],y=w.y[n],z=w.z[n],o=w.oid[n];if(z<-5)continue;let ok=0;if(o){const t=things[o];ok=uzyt(t)&&!t.door&&!(open&&w===world)&&fog(seen,x,y)>.3}
      if(!ok&&w===world&&z<4){for(const t of D_)if(z<1.5&&Math.abs(x-t.x)<.56&&Math.abs(y-t.door[1]+.95)<.62&&z>.05){ok=1;break}if(!ok)for(const b of K_)if(Math.abs(x-b.x)<.34&&Math.abs(y-b.y)<.34&&z>b.z0+.05&&z<b.z1+.2&&fog(seen,b.x,b.y)>.3){ok=1;break}}
      if(ok){const k=i*4,l=.4+.6*Math.min(1,(FF[k]+FF[k+1]+FF[k+2])/300);for(let j=0;j<3;j++){FF[k+j]+=(ZOL[j]*l-FF[k+j])*z0;BB[k+j]+=(ZOL[j]*.4*l-BB[k+j])*z0}}}}
   if(gra&&(me.skr||skokT||cel||cb.on||hover||me.goal||me.tgt))rysStrefy();if(skokT)rysSkok();
@@ -5741,7 +5741,7 @@ function draw(){
       const key=[o.x,o.y,o.z,FM,KA,o.K.fx&&!calm?performance.now()/110|0:0].join();if(o.key!==key){o.key=key;o.cells=build(o.K.d(o.x,o.y,o.z,o.a),o.x,o.y,o.z,FM)}
       lit(o.x,o.y,o.z,v);spr.fog=s*(.3+.7*v);if(o.K.big)blob(o.x,o.y,o.z,.26);if(o===hover)spr.l=spr.l.map(v=>v+.55);if(PO){spr.z=PO;spr.fog=Math.max(spr.fog,.8)}blit(o.cells,0);spr.z=0}
     else if(a.m){const m=a.m;if(!shown(m.x,m.y,.1))continue;const c=pc(m.x,m.y)-ox,r=pr(m.x,m.y,0)-oy;if(c<-26||r<-12||c>cols+26||r>rows+22)continue;const[v,s]=memo(m.x,m.y);if(s<.08)continue;const ni=m.nw&&sciete(m)?1:0,key=FM+'/'+KA+'/'+ni;if(m.key!==key&&(!obrK||!m.cells||m.fm!==FM||m.ni!==ni||(klNr+a.x*2|0)%4===0)){m.key=key;m.fm=FM;m.ni=ni;m.X0=pc(m.x,m.y)*FM;m.Y0=pr(m.x,m.y,0)*FM;m.cells=ni?[]:build(m.p,m.x,m.y,0,FM)}
-      lit(m.x,m.y,.1,1);spr.l=spr.l.map(q=>q*1.12+.05);spr.fog=s*(.3+.7*v);if(m.oid&&m.oid===hovT)spr.l=spr.l.map(q=>q+.35);if(PO&&m.oid&&things[m.oid]&&!skrPusta(things[m.oid])){spr.z=PO*.86;spr.fog=Math.max(spr.fog,.8)}blit(m.cells,0,m.key===key?0:Math.round(pc(m.x,m.y)*FM-m.X0),m.key===key?0:Math.round(pr(m.x,m.y,0)*FM-m.Y0))}
+      lit(m.x,m.y,.1,1);spr.l=spr.l.map(q=>q*1.12+.05);spr.fog=s*(.3+.7*v);if(m.oid&&m.oid===hovT)spr.l=spr.l.map(q=>q+.35);if(PO&&m.oid&&uzyt(things[m.oid])){spr.z=PO*.86;spr.fog=Math.max(spr.fog,.8)}blit(m.cells,0,m.key===key?0:Math.round(pc(m.x,m.y)*FM-m.X0),m.key===key?0:Math.round(pr(m.x,m.y,0)*FM-m.Y0))}
     else if(a.n){const n=a.n;if(vis[at(n.x,n.y)]>.3&&shown(n.x,n.y,0)){lit(n.x,n.y,0,1);spr.fog=fog(vis,n.x,n.y);blob(n.x,n.y,0,.19);const ky=[n.dir.toFixed(2),FM,KA].join();if(n.ky!==ky){n.ky=ky;n.cells=build(n.parts?n.parts(n.x,n.y,n.dir):person(n.x,n.y,0,n.dir,0,0,n.k),n.x,n.y,0,FM)}blit(n.cells,0)}}
     else if(a.f){const f=a.f;if(!f.soj&&!jawny(f))continue;if((f.soj||vis[at(f.x,f.y)]>.3)&&shown(f.x,f.y,a.z)){const q=1-f.shake,dn=f.dead?f.padl||0:f.down>0?Math.min(1,(5-f.down)*4,f.down*2):0,th=dn*1.3+(f.down?0:f.shake*.42*Math.cos(q*11));lit(f.x,f.y,a.z,1);spr.fog=f.soj?Math.max(.6,fog(vis,f.x,f.y)):fog(vis,f.x,f.y);blob(f.x,f.y,f.cl?topAt(f.x,f.y,a.z+.05):a.z,.2*(f.r>.4?1.7:1));if(f.soj&&!f.dead&&!f.cl){const w=wyb===f||wyb==='all';if(RG.fm!==FM+KA*100){RG.fm=FM+KA*100;RG.a=build([ring(0,0,0,.42,.085,[150,214,232])],0,0,0,FM);RG.b=build([ring(0,0,0,.34,.05,[84,128,112])],0,0,0,FM)}blitP(w?RG.a:RG.b,f.x,f.y,a.z+.02);const c=f.rozk&&f.rozk.idz;if(c&&w&&od(f,c)>.4)blit(build([ring(c.x,c.y,(c.z||0)+.03,.28,.07,[120,176,196])],0,0,0,FM),2)}
         if(f.niew&&f.wyk&&!f.dead){const l=spr.l;blit(build([ring(f.x,f.y,a.z+.02,.46+.05*Math.sin(time*5),.06,[120,176,255])],0,0,0,FM),2);spr.l=l}
@@ -5821,13 +5821,14 @@ const podUst=v=>{podT=v;$('podb').setAttribute('aria-pressed',v)};
 addEventListener('keydown',e=>{if(!gra||okno)return;if(e.code==='AltLeft'){if(!podH)altT=performance.now();podH=true;e.preventDefault()}else if((altT=0,podH)&&e.altKey&&!e.ctrlKey&&/^(Key|Digit|Arrow|Space)/.test(e.code))e.preventDefault()},true);
 addEventListener('keyup',e=>{if(e.code==='AltLeft'){if(podH){e.preventDefault();if(altT&&performance.now()-altT<350)podUst(!podT)}podH=false}},true);
 addEventListener('blur',()=>{podH=false});
+const uzyt=t=>!!t&&!t.npc&&(t.door||t.prz||t.skr!==undefined&&!skrPusta(t)||t.krag&&!me.dz.krag);
 const skrPusta=t=>t.skr!==undefined&&skrytki[t.skr]&&skrytki[t.skr].ot;
 // Etykiety: rzeczy zawsze, a meble i skrzynie tylko w pobliżu, żeby nie zasłaniały świata.
 function etykiety(){const L=[];const blisko_=(x,y)=>Math.hypot(x-me.x,y-me.y),d=(k,x,y,z,n,rz,u,w)=>L.push({k,x,y,z,n,rz,u,w,o:blisko_(x,y)});
  for(const o of objs)if(o!==me.hold&&shown(o.x,o.y,o.z)&&memo(o.x,o.y)[1]>.3){if(o.K.big&&blisko_(o.x,o.y)>5)continue;d(o,o.x,o.y,o.z+(o.K.big?o.K.h+.1:.34),o.K.n,o.K.big||o.K.zl?-1:rzad(o.K),{obj:o,x:o.x,y:o.y,z:o.z+(o.K.big?o.K.h:0),seen:true},o.K.big?0:3+rzad(o.K))}
  things.forEach((t,i)=>{if(!t||!t.name||skrPusta(t))return;if(t.npc){const n=t.npc;if(npcs.includes(n)&&vis[at(n.x,n.y)]>.3&&shown(n.x,n.y,0))d(t,n.x,n.y,1.62,t.name,-1,{thing:i,npc:true,x:n.x,y:n.y,z:0,seen:true},2);return}
-  if(fog(seen,t.x,t.y)<.3&&!t.door)return;if(t.door){if(open||fog(seen,t.x,t.y+.6)<.3)return;return void d(t,t.x,t.y,1.5,t.name,-1,{thing:i,x:t.x,y:t.y,z:0,seen:true},2)}
-  if(!shown(t.x,t.y,.1))return;const w=t.prz||t.skr!==undefined?3:0;if(!w&&blisko_(t.x,t.y)>6)return;d(t,t.x,t.y,t.prz?1.3:.95,t.name,-1,{thing:i,mebel:1,x:t.x,y:t.y,z:0,seen:true},w)});
+  if(!uzyt(t)||fog(seen,t.x,t.y)<.3&&!t.door)return;if(t.door){if(open||fog(seen,t.x,t.y+.6)<.3)return;return void d(t,t.x,t.y,1.5,t.name,-1,{thing:i,x:t.x,y:t.y,z:0,seen:true},2)}
+  if(!shown(t.x,t.y,.1))return;const w=3;d(t,t.x,t.y,t.prz?1.3:.95,t.name,-1,{thing:i,mebel:1,x:t.x,y:t.y,z:0,seen:true},w)});
  if(!open)for(const b of drab)if(fog(seen,b.x,b.y)>.3)d(b,b.x,b.y,b.z0+1.2,'Drabina',-1,null,1);
  for(const p of pulapki)if(p.wyk&&!p.roz&&shown(p.x,p.y,.1))d(p,p.x,p.y,.3,PULT[p.rodz].n,-1,null,3);
  return L.sort((a,b)=>b.w-a.w||a.o-b.o)}
