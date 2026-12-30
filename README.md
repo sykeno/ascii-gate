@@ -1,6 +1,7 @@
 # Shadow of the Mad Warlock (AI SLOP)
 
 Izometryczne RPG dark fantasy narysowane znakami ASCII. Działa w przeglądarce, bez instalowania.
+Gra jest na razie tylko konceptem, który mam nadzieje rozwijać za pomocą Claude bardzo długo (jeśli mi się to nie znudzi ofc) 
 
 **Zagraj:** https://sykeno.github.io/ascii-gate/
 
